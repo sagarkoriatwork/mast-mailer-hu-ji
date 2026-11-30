@@ -1,1 +1,51 @@
 email,company_name,sent_at,status
+neha.mahajan@zepto.com,Zepto,2026-11-30T03:17:25+00:00,sent
+nishant.takkar@zepto.com,Zepto,2026-11-30T03:17:58+00:00,sent
+kanishka.sharma@zepto.com,Zepto,2026-11-30T03:18:30+00:00,sent
+koushik.kottamasu@zepto.com,Zepto,2026-11-30T03:19:04+00:00,sent
+anshuman.srivastava@zepto.com,Zepto,2026-11-30T03:19:36+00:00,sent
+mayank@zepto.com,Zepto,2026-11-30T03:20:08+00:00,sent
+deepshikha.singh@zepto.com,Zepto,2026-11-30T03:20:40+00:00,sent
+amit.thareja@aexp.com,American Express,2026-11-30T03:21:12+00:00,sent
+prateek.madnani@aexp.com,American Express,2026-11-30T03:21:44+00:00,sent
+hemani.mohan@aexp.com,American Express,2026-11-30T03:22:16+00:00,sent
+deelipa.singh@aexp.com,American Express,2026-11-30T03:22:48+00:00,sent
+akanksha.bajpai@aexp.com,American Express,2026-11-30T03:23:21+00:00,sent
+sumit.kumar@aexp.com,American Express,2026-11-30T03:23:54+00:00,sent
+nandan.thakur@aexp.com,American Express,2026-11-30T03:24:27+00:00,sent
+shivam.dixit@aexp.com,American Express,2026-11-30T03:24:59+00:00,sent
+sarthak.dubey@aexp.com,American Express,2026-11-30T03:25:34+00:00,sent
+dhruv.sharma@gs.com,Goldman Sachs,2026-11-30T03:26:06+00:00,sent
+aaryan.sachdeva@gs.com,Goldman Sachs,2026-11-30T03:26:38+00:00,sent
+pranav.prashant@meesho.com,Meesho,2026-11-30T03:27:10+00:00,sent
+vikas@meesho.com,Meesho,2026-11-30T03:27:43+00:00,sent
+kushagra.sharma@meesho.com,Meesho,2026-11-30T03:28:15+00:00,sent
+rajat.sharma@meesho.com,Meesho,2026-11-30T03:28:48+00:00,sent
+vishali.pandita@razorpay.com,Razorpay,2026-11-30T03:29:20+00:00,sent
+rk@razorpay.com,Razorpay,2026-11-30T03:29:54+00:00,sent
+sumit.premi@razorpay.com,Razorpay,2026-11-30T03:30:25+00:00,sent
+trisha.arya@razorpay.com,Razorpay,2026-11-30T03:30:59+00:00,sent
+ashwin.narayan@razorpay.com,Razorpay,2026-11-30T03:31:32+00:00,sent
+rishi.raj@razorpay.com,Razorpay,2026-11-30T03:32:06+00:00,sent
+sumit.lovanshi@razorpay.com,Razorpay,2026-11-30T03:32:38+00:00,sent
+abhishek.inamdar@razorpay.com,Razorpay,2026-11-30T03:33:11+00:00,sent
+alish.vagadiya@razorpay.com,Razorpay,2026-11-30T03:33:43+00:00,sent
+sarang.chaturvedi@phonepe.com,PhonePe,2026-11-30T03:34:16+00:00,sent
+bhavesh.joshi@phonepe.com,PhonePe,2026-11-30T03:34:48+00:00,sent
+saket.saumya@phonepe.com,PhonePe,2026-11-30T03:35:22+00:00,sent
+omprakash.patel@phonepe.com,PhonePe,2026-11-30T03:35:53+00:00,sent
+jessica.osbourne@nasdaq.com,Nasdaq,2026-11-30T03:36:27+00:00,sent
+olivia.sinclair@nasdaq.com,Nasdaq,2026-11-30T03:36:59+00:00,sent
+sydney.lerner@nasdaq.com,Nasdaq,2026-11-30T03:37:33+00:00,sent
+olivia.sueiro@nasdaq.com,Nasdaq,2026-11-30T03:38:05+00:00,sent
+gintare.butvilauskaite@nasdaq.com,Nasdaq,2026-11-30T03:38:38+00:00,sent
+priyanka.perumal@nasdaq.com,Nasdaq,2026-11-30T03:39:10+00:00,sent
+neha.mehta@nasdaq.com,Nasdaq,2026-11-30T03:39:44+00:00,sent
+christina.silfwerbrand@nasdaq.com,Nasdaq,2026-11-30T03:40:16+00:00,sent
+lcobb@apple.com,Apple,2026-11-30T03:40:50+00:00,sent
+john.novak@apple.com,Apple,2026-11-30T03:41:22+00:00,sent
+jeremy.jones@apple.com,Apple,2026-11-30T03:41:56+00:00,sent
+tiffany@apple.com,Apple,2026-11-30T03:42:28+00:00,sent
+jeff@apple.com,Apple,2026-11-30T03:43:02+00:00,sent
+asheesh.sharma@apple.com,Apple,2026-11-30T03:43:34+00:00,sent
+m.yankovich@apple.com,Apple,2026-11-30T03:44:08+00:00,sent
