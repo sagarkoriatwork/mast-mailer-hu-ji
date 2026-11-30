@@ -1,0 +1,88 @@
+name: My Mailer (hourly)
+
+on:
+  # Hourly on Japan weekdays, 06:17–19:17 JST (cron is in UTC; JST = UTC+9).
+  # Minute :17 avoids the top-of-hour rush when GitHub delays scheduled runs.
+  # bulk_mailer.py re-checks the JST window, so a late-starting run sends nothing.
+  schedule:
+    - cron: '17 21-23 * * 0-4'   # Mon–Fri 06:17–08:17 JST (Sun–Thu 21:17–23:17 UTC)
+    - cron: '17 0-10 * * 1-5'    # Mon–Fri 09:17–19:17 JST (Mon–Fri 00:17–10:17 UTC)
+
+  # Manual run from the Actions tab
+  workflow_dispatch:
+    inputs:
+      ignore_window:
+        description: 'Send even outside the Japan send window'
+        type: boolean
+        default: false
+
+# Needed so the run can commit the updated recipient lists back to the repo
+permissions:
+  contents: write
+
+# Never let two runs overlap (they both rewrite and push the CSVs)
+concurrency:
+  group: japan-mailer
+  cancel-in-progress: false
+
+jobs:
+  send-emails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+
+    - name: Install dependencies
+      run: pip install -r requirements.txt
+
+    - name: Create .env file from secrets
+      run: |
+        echo "SMTP_HOST=${{ secrets.SMTP_HOST }}" >> .env
+        echo "SMTP_PORT=${{ secrets.SMTP_PORT }}" >> .env
+        echo "SMTP_USER=${{ secrets.SMTP_USER }}" >> .env
+        echo "SMTP_PASS=${{ secrets.SMTP_PASS }}" >> .env
+        echo "SMTP_USER_2=${{ secrets.SMTP_USER_2 }}" >> .env
+        echo "SMTP_PASS_2=${{ secrets.SMTP_PASS_2 }}" >> .env
+        echo "SENDER_NAME=${{ secrets.SENDER_NAME }}" >> .env
+
+    - name: Verify files exist
+      run: |
+        if [ -f "queue.csv" ]; then
+          echo "✅ queue.csv found — $(tail -n +2 queue.csv | grep -c .) addresses left"
+        else
+          echo "❌ queue.csv not found"
+          exit 1
+        fi
+        if [ -f "resume.pdf" ]; then
+          echo "✅ resume.pdf found"
+        else
+          echo "⚠️ resume.pdf not found - emails will be sent without attachment"
+        fi
+
+    - name: Run bulk mailer
+      env:
+        IGNORE_SEND_WINDOW: ${{ inputs.ignore_window || 'false' }}
+      run: python bulk_mailer.py
+
+    - name: Persist updated recipient lists
+      if: always()
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        git add queue.csv queue_used.csv
+        if git diff --staged --quiet; then
+          echo "ℹ️ No recipient changes to commit"
+        else
+          git commit -m "chore: move sent addresses to queue_used.csv [skip ci]"
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }}
+          echo "✅ queue.csv / queue_used.csv updated"
+        fi
